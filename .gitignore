@@ -1,0 +1,6 @@
+/dist/
+/ownship
+*.log
+.env
+.env.*
+.DS_Store

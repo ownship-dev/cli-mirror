@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ownship CLI for managed fleets: per-machine, silent-friendly (msiexec /i … /qn), on the system PATH.
+     Build: wixl -a x64 -D Version=1.0.N -D Binary=<cli-windows-amd64.exe> -o <msi> ownship.wxs -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <!-- The UpgradeCode never changes: it is how a newer MSI finds and replaces an older one. -->
+  <Product Id="*" Name="Ownship CLI" Manufacturer="Ownship" Version="$(var.Version)" Language="1033"
+           UpgradeCode="5E2E3E51-7A4C-4D7B-9A57-0C1C7E5B2D41">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine"
+             Description="Ownship CLI" Manufacturer="Ownship" />
+    <MajorUpgrade DowngradeErrorMessage="A newer Ownship CLI is already installed." />
+    <Media Id="1" Cabinet="ownship.cab" EmbedCab="yes" />
+
+    <Icon Id="ownship.ico" SourceFile="assets/ownship.ico" />
+    <Property Id="ARPPRODUCTICON" Value="ownship.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://docs.ownship.dev/tools/cli" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLDIR" Name="Ownship">
+          <Component Id="Binary" Guid="9C4B1E0A-3E9B-4C8F-8D7E-6A2F1B5C4D3E" Win64="yes">
+            <File Id="ownship.exe" Name="ownship.exe" Source="$(var.Binary)" KeyPath="yes" />
+          </Component>
+          <!-- wixl has no Environment element; msi-path.sh adds this component's PATH entry. -->
+          <Component Id="Path" Guid="2D7A6F3B-8C1E-4B5A-9F0D-3E4C5B6A7D8F" Win64="yes">
+            <CreateFolder />
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <Feature Id="Main" Title="Ownship CLI" Level="1">
+      <ComponentRef Id="Binary" />
+      <ComponentRef Id="Path" />
+    </Feature>
+  </Product>
+</Wix>

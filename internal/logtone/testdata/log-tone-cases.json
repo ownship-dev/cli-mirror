@@ -1,0 +1,158 @@
+[
+ {
+  "text": "$ ownship deploy",
+  "tone": "cmd"
+ },
+ {
+  "text": "  # npm run build",
+  "tone": "cmd"
+ },
+ {
+  "text": "> next build",
+  "tone": "cmd"
+ },
+ {
+  "text": "→ cloning ownship/web@main",
+  "tone": "step"
+ },
+ {
+  "text": "==> Building image",
+  "tone": "step"
+ },
+ {
+  "text": "#12 [builder 3/5] RUN npm ci",
+  "tone": "step"
+ },
+ {
+  "text": "[3/5] resolving",
+  "tone": "step"
+ },
+ {
+  "text": "Step 4/9 : COPY . .",
+  "tone": "step"
+ },
+ {
+  "text": "--> Using cache",
+  "tone": "step"
+ },
+ {
+  "text": "✓ build     38.1s",
+  "tone": "ok"
+ },
+ {
+  "text": "✔ live at https://ownship.dev",
+  "tone": "ok"
+ },
+ {
+  "text": "Build completed successfully",
+  "tone": "ok"
+ },
+ {
+  "text": "server listening on :3000",
+  "tone": "ok"
+ },
+ {
+  "text": "health check passed (200 /)",
+  "tone": "ok"
+ },
+ {
+  "text": "npm WARN deprecated foo@1.0.0",
+  "tone": "warn"
+ },
+ {
+  "text": "⚠ 2 packages deprecated",
+  "tone": "warn"
+ },
+ {
+  "text": "Retrying in 5s",
+  "tone": "warn"
+ },
+ {
+  "text": "request timeout after 30s",
+  "tone": "warn"
+ },
+ {
+  "text": "Error: connect ECONNREFUSED",
+  "tone": "err"
+ },
+ {
+  "text": "fatal: repository not found",
+  "tone": "err"
+ },
+ {
+  "text": "✗ build failed",
+  "tone": "err"
+ },
+ {
+  "text": "panic: runtime error",
+  "tone": "err"
+ },
+ {
+  "text": "process exited with exit code 1",
+  "tone": "err"
+ },
+ {
+  "text": "permission denied",
+  "tone": "err"
+ },
+ {
+  "text": "\u001b[31mfailed\u001b[0m to compile",
+  "tone": "err"
+ },
+ {
+  "text": "\u001b[1;32mDone\u001b[0m in 2s",
+  "tone": "ok"
+ },
+ {
+  "text": "Found 0 errors",
+  "tone": "plain"
+ },
+ {
+  "text": "no warnings",
+  "tone": "plain"
+ },
+ {
+  "text": "errors: 0",
+  "tone": "plain"
+ },
+ {
+  "text": "0 failures",
+  "tone": "plain"
+ },
+ {
+  "text": "exit code 0",
+  "tone": "plain"
+ },
+ {
+  "text": "2026-10-21 12:00:01 booting",
+  "tone": "dim"
+ },
+ {
+  "text": "12:00:01 worker started",
+  "tone": "dim"
+ },
+ {
+  "text": "npm notice new version",
+  "tone": "dim"
+ },
+ {
+  "text": "[debug] cache miss",
+  "tone": "dim"
+ },
+ {
+  "text": "hello world",
+  "tone": "plain"
+ },
+ {
+  "text": "GET /health 200 3ms",
+  "tone": "plain"
+ },
+ {
+  "text": "",
+  "tone": "plain"
+ },
+ {
+  "text": "Error: 0 errors but failed to start",
+  "tone": "err"
+ }
+]
