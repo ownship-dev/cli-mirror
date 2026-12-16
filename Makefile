@@ -40,8 +40,8 @@ build-all:
 	@cd $(DIST) && shasum -a 256 $(REL)-* version.txt > checksums.txt
 	@echo "Built $(VERSION) → $(DIST)/"
 
-# MSI versions are major.minor.build with minor <= 255, so 1.N ships as 1.0.N.
-MSI_VERSION := $(shell echo "$(VERSION)" | awk -F. '/^[0-9]+\.[0-9]+$$/ { print $$1 ".0." $$2; next } { print "0.0.0" }')
+# MSI versions are major.minor.build with minor <= 255: a tag passes through, old 1.N builds were 1.0.N.
+MSI_VERSION := $(shell echo "$(VERSION)" | awk -F. '/^[0-9]+\.[0-9]+\.[0-9]+$$/ { print; next } /^[0-9]+\.[0-9]+$$/ { print $$1 ".0." $$2; next } { print "0.0.0" }')
 
 SETUP := install/windows/setup
 SETUP_LDFLAGS := -s -w -H windowsgui -X main.version=$(VERSION)
